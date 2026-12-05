@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>AgriSense AI - مقترح مشروع تخرج (MVP)</title>
+<style>
+  @page { size: A4; margin: 15mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #1f2d27; line-height: 1.75; font-size: 11.5pt; margin: 0; }
+  h1, h2, h3 { color: #14532d; margin: 0; }
+  h2 { font-size: 15.5pt; border-right: 5px solid #22c55e; padding-right: 10px; margin: 18px 0 8px; page-break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 10px 0 4px; color: #166534; page-break-after: avoid; }
+  p { margin: 4px 0; text-align: justify; }
+  ul { margin: 4px 0; padding-right: 20px; }
+  li { margin: 2px 0; }
+  .pb { page-break-before: always; margin-top: 0; }
+
+  /* Cover */
+  .cover { 
+    height: 250mm; 
+    box-sizing: border-box;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    text-align: center;
+    background: linear-gradient(160deg, #052e16 0%, #14532d 55%, #16a34a 100%); 
+    color: #fff; 
+    border-radius: 12px; 
+    padding: 24px 30px; 
+    page-break-after: always; 
+  }
+  .cover .badge { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.4); padding: 5px 20px; border-radius: 30px; font-size: 11.5pt; margin-bottom: 22px; }
+  .cover h1 { color: #fff; font-size: 40pt; letter-spacing: 1px; margin-bottom: 6px; }
+  .cover .sub { font-size: 16pt; opacity: .96; margin-bottom: 12px; }
+  .cover .tag { font-size: 11.5pt; opacity: .88; margin-bottom: 32px; color: #bbf7d0; }
+  .cover .meta { background: rgba(255,255,255,.1); border-radius: 12px; padding: 16px 32px; font-size: 12pt; line-height: 2.1; width: 85%; }
+  .cover .meta b { color: #bbf7d0; }
+
+  .box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 8px 14px; margin: 8px 0; }
+  .note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 7px 14px; font-size: 10.5pt; margin: 8px 0; }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 10.8pt; page-break-inside: avoid; }
+  th { background: #14532d; color: #fff; padding: 6px 10px; text-align: right; }
+  td { border: 1px solid #d1e7d8; padding: 5px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f7fcf8; }
+  td.c, th.c { text-align: center; }
+  td.ltr { direction: ltr; text-align: left; }
+  th.hl, td.hl { background: #dcfce7 !important; font-weight: bold; border-color: #86efac; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+  .card { border: 1px solid #bbf7d0; border-radius: 8px; padding: 8px 12px; background: #fff; page-break-inside: avoid; }
+  .card h3 { margin-top: 0; }
+  .card p { font-size: 10.8pt; }
+  .card ul { font-size: 10.5pt; }
+
+  .layers { margin: 8px 0; }
+  .layer { border-radius: 8px; padding: 6px 12px; margin: 4px 0; text-align: center; font-size: 10.5pt; page-break-inside: avoid; }
+  .l1 { background: #dcfce7; } .l2 { background: #bbf7d0; } .l3 { background: #86efac; } .l4 { background: #4ade80; }
+
+  pre { direction: ltr; text-align: left; background: #0f1f17; color: #d1fae5; border-radius: 8px; padding: 8px 12px; font-size: 9.5pt; line-height: 1.5; font-family: Consolas, "Courier New", monospace; page-break-inside: avoid; margin: 6px 0; }
+  code { direction: ltr; unicode-bidi: embed; font-family: Consolas, monospace; background: #ecfdf5; padding: 0 4px; border-radius: 4px; font-size: 10pt; }
+  .yes { color: #15803d; font-weight: bold; } .no { color: #b91c1c; font-weight: bold; }
+  .page-footer { text-align: center; color: #6b7280; font-size: 9.5pt; margin-top: 14px; border-top: 1px dashed #d1e7d8; padding-top: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ============ صفحة 1: الغلاف ============ -->
+<section class="cover">
+  <div class="badge">مقترح مشروع تخرج &nbsp;|&nbsp; Minimum Viable Product (MVP)</div>
+  <h1>AgriSense AI</h1>
+  <div class="sub">مساعد ذكي للمزارعين في الري والزراعة</div>
+  <div class="tag">ري ذكي موفّر للمياه &nbsp;•&nbsp; تشخيص أمراض النبات بالذكاء الاصطناعي &nbsp;•&nbsp; مساعد صوتي ونصي بالعربية &nbsp;•&nbsp; IoT</div>
+  <div class="meta">
+    <div><b>إلى:</b> الدكتور / حامد خالد — رئيس قسم البرمجة</div>
+    <div><b>المهندسة / مريم حسين</b></div>
+    <div style="border-top: 1px solid rgba(255,255,255,0.25); border-bottom: 1px solid rgba(255,255,255,0.25); margin: 6px 0; padding: 6px 0;">
+      <b>مقدّم من:</b> [اسم الطالب / فريق العمل] &nbsp;|&nbsp; <b>الفرقة:</b> [الرابعة]
+    </div>
+    <div><b>التاريخ:</b> أكتوبر 2026</div>
+  </div>
+</section>
+
+<!-- ============ صفحة 2: الملخص والمشكلة والأهداف ============ -->
+<h2 style="margin-top:0">1. ملخص تنفيذي (Executive Summary)</h2>
+<p>
+  <b>AgriSense AI</b> هو نظام ذكي متكامل مصمم لدعم المزارع في قراراته اليومية عبر <b>تطبيق موبايل عربي بسيط وسهل الاستخدام</b>، بمثابة خبير ري وزراعة متوفر في جيبه على مدار الساعة. يعتمد النظام على خوارزميات الذكاء الاصطناعي، وبيانات الطقس الحية، ومعادلات منظمة الأغذية والزراعة (FAO) لتحقيق ثلاثة أهداف رئيسية:
+</p>
+<div class="grid" style="grid-template-columns: 1fr 1fr 1fr;">
+  <div class="card"><h3>💧 ترشيد مياه الري</h3><p>حساب دقيق لمقدار وتوقيت الري بالدقيقة والمتر المكعب.</p></div>
+  <div class="card"><h3>🍃 التشخيص المبكر</h3><p>كشف أمراض النبات فورًا من صورة الورقة مع توضيح العلاج.</p></div>
+  <div class="card"><h3>🤖 مساعد زراعي بالعربية</h3><p>إجابات علمية موثوقة مستندة إلى مراجع معتمدة وباللهجة الدارجة.</p></div>
+</div>
+
+<h2>2. بيان المشكلة (Problem Statement)</h2>
+<ul>
+  <li><b>الفقر المائي الحرج:</b> تعاني مصر من فقر مائي متصاعد، بينما يستهلك قطاع الزراعة نحو 80% من الموارد المائية المتاحة <small>(نسبة استرشادية سيتم توثيقها بمراجع رسمية في التقرير الكامل)</small>.</li>
+  <li><b>هدر المياه بالري العشوائي:</b> لا يزال الري بالغمر والتقدير الشخصي هو السائد، مما يسبب إهدار مليارات الأمتار المكعبة وتملح التربة.</li>
+  <li><b>التشخيص المتأخر للأمراض:</b> غياب الإرشاد الزراعي الميداني يؤدي لتفشي الآفات وتلف المحاصيل والاستخدام المفرط وغير الآمن للمبيدات.</li>
+  <li><b>حاجز اللغة والتعقيد:</b> معظم الأنظمة الزراعية الحديثة موجهة للغات أجنبية أو معقدة ومكلفة جدًا لصغار المزارعين.</li>
+</ul>
+
+<h2>3. الأهداف ومؤشرات الأداء المستهدفة (KPIs)</h2>
+<table>
+  <tr><th style="width:32%">المحور المستهدف</th><th>مؤشر الأداء والقياس (Target KPI)</th><th>طريقة القياس والتحقق</th></tr>
+  <tr><td><b>ترشيد مياه الري</b></td><td>توفير بنسبة <b>20% إلى 30%</b> من المياه مقارنة بالري التقليدي</td><td>تجربة حقلية مقارنة (A/B Testing) لمدة شهر</td></tr>
+  <tr><td><b>تشخيص أمراض النبات</b></td><td>دقة تصنيف (Accuracy) <b>≥ 90%</b> وقيمة F1-Score متوازنة</td><td>اختبار على صور حقلية حقيقية غير معملية</td></tr>
+  <tr><td><b>المساعد الذكي (RAG)</b></td><td>صحة علمية <b>≥ 80%</b> وانعدام الهلوسة في التوصيات الحساسة</td><td>تقييم خبراء زراعيين ومقاييس RAG (Faithfulness)</td></tr>
+  <tr><td><b>سهولة الاستخدام</b></td><td>درجة <b>≥ 70</b> على مقياس قابلية الاستخدام المعياري (SUS)</td><td>استبيان تجريبي مع 10 إلى 20 مستخدمًا ومزارعًا</td></tr>
+  <tr><td><b>سرعة الاستجابة</b></td><td>تشخيص المرض واستخراج التوصية في <b>أقل من 3 ثوانٍ</b></td><td>قياس زمن الاستجابة (Latency) عبر الشبكة</td></tr>
+</table>
+<div class="page-footer">AgriSense AI — مقترح مشروع تخرج (MVP) | صفحة 2 من 6</div>
+
+<!-- ============ صفحة 3: نطاق الـ MVP ============ -->
+<h2 class="pb">4. ما يقدمه النظام (نطاق المنتج الأولي — MVP Scope)</h2>
+
+<div class="card" style="margin-bottom:8px">
+  <h3>💧 1) محرك الري الذكي (Smart Irrigation Engine) — قلب المشروع</h3>
+  <ul>
+    <li>يدخل المزارع: نوع المحصول، تاريخ الزراعة، المساحة (بالفدان/القيراط)، نوع التربة، وطريقة الري المتبعة (تنقيط/رش/غمر).</li>
+    <li>يجلب النظام بيانات البخر-نتح المرجعي (<bdi>ET0</bdi>) آليًا من خدمة الطقس، ويطبق معادلة <b>FAO-56 Penman-Monteith</b>:
+        <br><code>ETc = ET0 × Kc</code> (معامل المحصول المتغير حسب مرحلة النمو)، ثم يطرح المطر الفعال ويقسم على كفاءة شبكة الري.</li>
+    <li>المخرج يظهر بتعليمات مباشرة يفهمها المزارع: <i>«شغّل الري 30 دقيقة اليوم (حوالي 22 م³/فدان)»</i> مع إيقاف تلقائي عند توقع المطر.</li>
+    <li>دعم نموذج تعلم آلي (XGBoost / LSTM) للتنبؤ برطوبة التربة المستقبلية لتعزيز القرار.</li>
+  </ul>
+</div>
+<pre>def irrigation_requirement(et0, kc, rain_eff, area_m2, eff):
+    etc = et0 * kc                                  # احتياج المحصول الصافي
+    gross = max(etc - rain_eff, 0) / eff            # الاحتياج الإجمالي بعد كفاءة الري (ملم/يوم)
+    return (gross * area_m2) / 1000                 # الإجمالي بالمتر المكعب (m³)</pre>
+
+<div class="grid">
+  <div class="card">
+    <h3>🍃 2) تشخيص أمراض النبات</h3>
+    <ul>
+      <li>نموذج رؤية حاسوبية يعتمد التعلم بالنقل (<bdi>EfficientNet / MobileNet</bdi>).</li>
+      <li>يعرض اسم المرض، نسبة الثقة، الأعراض، وخطوات العلاج والمكافحة المتكاملة.</li>
+      <li>استخدام <b>Grad-CAM</b> لتفسير قرار النموذج وإبراز مكان الإصابة على الورقة.</li>
+      <li>آلية أمان: طلب صورة أوضح عند انخفاض الثقة، مع نسخة <b>Offline</b> عبر <bdi>TFLite</bdi>.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>🤖 3) المساعد الزراعي الذكي</h3>
+    <ul>
+      <li>محادثة نصية وصوتية (<bdi>Whisper STT + TTS</bdi>) بالفصحى البسيطة والعامية المصرية.</li>
+      <li>يعتمد على تقنية <b>RAG</b> مستندًا إلى نشرات وزارة الزراعة وFAO ومراكز البحوث، مع ذكر المصدر دائمًا.</li>
+      <li>ميزة <b>Function Calling</b> لاستدعاء حاسبة الري والطقس مباشرة من داخل المحادثة.</li>
+      <li>فلتر أمان صارم يمنع التوصيات العشوائية للمبيدات الكيميائية.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>⛅ 4) الطقس والتنبيهات الاستباقية</h3>
+    <ul>
+      <li>توقعات تفصيلية لمدة 7 أيام لموقع المزرعة.</li>
+      <li>تنبيهات فورية: موجات الحر الشديدة، الصقيع الليلي، أمطار توقف الري، ومؤشرات ملاءمة انتشار الفطريات.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>📊 5) إدارة الحقول والتقارير</h3>
+    <ul>
+      <li>تسجيل بيانات الحقول المتعددة ومتابعة دورات الزراعة.</li>
+      <li>أرشيف كامل لعمليات الري والتشخيصات السابقة.</li>
+      <li>رسوم بيانية لاستهلاك المياه الفعلي والتوفير المحقق مقارنة بالري التقليدي.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card" style="margin-top:8px">
+  <h3>🔌 6) إنترنت الأشياء (IoT) — نموذج عرض عملي مصغّر (Optional Hardware Prototype)</h3>
+  <p>شريحة ESP32 متصلة بحساس رطوبة تربة سعوي (Capacitive) وحساس حرارة/رطوبة BME280، ترسل القراءات عبر بروتوكول MQTT، مع دائرة Relay وصمام كهرومغناطيسي (Solenoid) للتحكم الآلي في الري كإثبات تجريبي للمفهوم.</p>
+</div>
+
+<div class="note">
+  <b>خارج نطاق الـ MVP (مخطط كمراحل مستقبلية):</b> مسح الأقمار الصناعية (Sentinel-2 NDVI)، رصد الآفات عبر الفخاخ الذكية، تقدير حجم المحصول، التكامل مع WhatsApp/SMS، وربط المزارع بأسواق الجملة والدرونز.
+</div>
+<div class="page-footer">AgriSense AI — مقترح مشروع تخرج (MVP) | صفحة 3 من 6</div>
+
+<!-- ============ صفحة 4: المعمارية والتقنيات والمقارنة ============ -->
+<h2 class="pb">5. معمارية النظام (System Architecture)</h2>
+<p>
+  يعتمد النظام معمارية متعددة الطبقات تضمن فصل المهام وسهولة الصيانة وقابلية التوسع:
+</p>
+<div class="layers">
+  <div class="layer l1"><b>طبقة العرض والعميل (Presentation Layer)</b> — تطبيق <bdi>Flutter</bdi> (Android/iOS) بدعم كامل للغة العربية (<bdi>RTL</bdi>) ومحرك استنتاج محلي <bdi>TFLite</bdi></div>
+  <div class="layer l2"><b>طبقة خادم التطبيقات (Backend API Gateway)</b> — خادم <bdi>FastAPI (Python)</bdi> آمن بتوثيق <bdi>JWT</bdi> ومهام خلفية عبر <bdi>Celery/Redis</bdi></div>
+  <div class="layer l3"><b>طبقة الذكاء الاصطناعي (AI & Reasoning Layer)</b> — محرك حسابات <bdi>FAO-56</bdi> • نماذج الرؤية الحاسوبية • خط أنابيب <bdi>RAG</bdi> وقواعد التوليد</div>
+  <div class="layer l4"><b>طبقة البيانات والعتاد (Data & IoT Integration)</b> — قاعدة <bdi>PostgreSQL (+TimescaleDB)</bdi> • قاعدة متجهات <bdi>ChromaDB</bdi> • وسيط <bdi>MQTT</bdi> • بوابات طقس مفتوحة</div>
+</div>
+
+<h2>6. حزمة الأدوات والتقنيات (Technology Stack)</h2>
+<table>
+  <tr><th style="width:22%">المحور التقني</th><th>التقنيات والمكتبات المستخدمة</th></tr>
+  <tr><td><b>الذكاء الاصطناعي والرؤية</b></td><td class="ltr">Python, PyTorch / TensorFlow, scikit-learn, XGBoost, Albumentations, Grad-CAM, TFLite</td></tr>
+  <tr><td><b>نماذج اللغة ومحرك RAG</b></td><td class="ltr">Gemini API / Local Llama via Ollama, LangChain / LlamaIndex, ChromaDB, Multilingual Embeddings, Whisper</td></tr>
+  <tr><td><b>الخادم الخلفي (Backend)</b></td><td class="ltr">FastAPI, PostgreSQL (+TimescaleDB), Redis, Celery, JWT, Docker, Uvicorn</td></tr>
+  <tr><td><b>تطبيق الموبايل</b></td><td class="ltr">Flutter (Dart) with Bloc/Riverpod state management, flutter_map, fl_chart, Hive (Offline Cache)</td></tr>
+  <tr><td><b>البيانات ومصادر الطقس</b></td><td class="ltr">Open-Meteo API, NASA POWER, FAO-56 Irrigation Guidelines, Kaggle Datasets (PlantVillage, PlantDoc)</td></tr>
+  <tr><td><b>إنترنت الأشياء (IoT)</b></td><td class="ltr">ESP32 (C++/MicroPython), Capacitive Soil Moisture v1.2, BME280, 12V Solenoid Valve, MQTT (Mosquitto)</td></tr>
+  <tr><td><b>إدارة وتطوير البرمجيات</b></td><td class="ltr">Git, GitHub Actions (CI/CD), Figma (UI/UX), Postman/Swagger, Trello/Notion</td></tr>
+</table>
+<p style="font-size:10.5pt; color:#4b5563;"><b>ملاحظة الميزانية:</b> تكلفة عتاد الـ IoT التجريبي لا تتجاوز 40–100 دولار، وباقي مكونات المنظومة مبنية على تقنيات مفتوحة المصدر وباقات سحابية مجانية/منخفضة التكلفة.</p>
+
+<h2>7. الابتكار والقيمة التنافسية (Competitive Advantage)</h2>
+<table>
+  <tr><th>وجه المقارنة</th><th class="c">تطبيق Plantix</th><th class="c">أنظمة الري الذكي التجارية</th><th class="c hl">منظومة AgriSense AI</th></tr>
+  <tr><td>تشخيص أمراض النبات بالصور</td><td class="c yes">✔ متوفر</td><td class="c no">✘ غير متوفر</td><td class="c yes hl">✔ متوفر بالهاتف وبدون إنترنت</td></tr>
+  <tr><td>جدولة الري العلمية وحساب الكميات</td><td class="c no">✘ غير متوفر</td><td class="c yes">✔ متوفر</td><td class="c yes hl">✔ مدمج ومبني على معايير FAO-56</td></tr>
+  <tr><td>مساعد زراعي بالعربية واللهجة المصرية</td><td class="c no">✘ غير متوفر</td><td class="c no">✘ غير متوفر</td><td class="c yes hl">✔ ذكي وموثق بالمصادر (RAG)</td></tr>
+  <tr><td>العمل دون اتصال بالإنترنت (Offline)</td><td class="c">محدود جدًا</td><td class="c no">✘ يتطلب اتصالاً دائمًا</td><td class="c yes hl">✔ تشخيص وتشغيل محلي كامل</td></tr>
+  <tr><td>التكلفة والعتاد المطلوب</td><td class="c">باقة مجانية محدودة باشتراك</td><td class="c">مرتفعة جدًا (أجهزة باهظة)</td><td class="c hl">منخفضة ومفتوحة دون إلزام بشراء عتاد</td></tr>
+</table>
+<div class="page-footer">AgriSense AI — مقترح مشروع تخرج (MVP) | صفحة 4 من 6</div>
+
+<!-- ============ صفحة 5: الخطة والمخرجات والتقييم ============ -->
+<h2 class="pb">8. خطة العمل الزمنية — 16 أسبوعًا (Project Roadmap)</h2>
+<table>
+  <tr><th style="width:18%" class="c">الفترة الزمنية</th><th style="width:28%">المرحلة البرمجية</th><th>المهام التنفيذية ومخرجات المرحلة</th></tr>
+  <tr><td class="c"><bdi>الأسابيع 1–2</bdi></td><td><b>تحليل المتطلبات والبحث</b></td><td>مقابلة مزارعين ومهندسين زراعيين، إعداد وثيقة المتطلبات (SRS)، وتحديد نطاق الـ MVP.</td></tr>
+  <tr><td class="c"><bdi>الأسبوع 3</bdi></td><td><b>التصميم المعماري وUI/UX</b></td><td>تصميم واجهات الموبايل على Figma، وهيكلة قاعدة البيانات (ERD)، ومخططات معمارية النظام.</td></tr>
+  <tr><td class="c"><bdi>الأسابيع 4–7</bdi></td><td><b>تطوير نماذج الذكاء الاصطناعي</b></td><td>تدريب نموذج تصنيف الأمراض ومعايرته، تحويله لـ TFLite، وبرمجة محرك معادلات FAO-56.</td></tr>
+  <tr><td class="c"><bdi>الأسابيع 6–10</bdi></td><td><b>بناء الـ Backend وتطبيق الموبايل</b></td><td>برمجة خدمات FastAPI وتجهيز الـ Endpoints، وتطوير شاشات Flutter وربطها بالخادم.</td></tr>
+  <tr><td class="c"><bdi>الأسابيع 9–12</bdi></td><td><b>بناء المساعد (RAG) ونموذج الـ IoT</b></td><td>إنشاء قاعدة المتجهات وتغذيتها بالنشرات المعتمدة، وبرمجة كود ESP32 وتجربة بروتوكول MQTT.</td></tr>
+  <tr><td class="c"><bdi>الأسابيع 13–14</bdi></td><td><b>التكامل والاختبار الميداني</b></td><td>ربط كافة مكونات النظام، وإجراء تجارب ري وتشخيص حقلية حقيقية وقياس الأداء.</td></tr>
+  <tr><td class="c"><bdi>الأسابيع 15–16</bdi></td><td><b>التوثيق والمناقشة النهائية</b></td><td>كتابة تقرير التخرج النهائي، وإعداد العرض التقديمي (Slides)، وتجهيز الفيديو التجريبي.</td></tr>
+</table>
+<p style="font-size:10.5pt; color:#4b5563;"><b>منهجية الإدارة:</b> اتباع منهجية <b>Agile (Scrum)</b> بدورات أسبوعية مستمرة وإصدار نموذج اختباري يعمل (Sprint Demo) كل 3 إلى 4 أسابيع.</p>
+
+<h2>9. المخرجات المتوقعة والتسليمات (Deliverables)</h2>
+<ul>
+  <li><b>تطبيق موبايل تجريبي يعمل بالكامل (APK):</b> يتيح جدولة الري، والتشخيص بالكاميرا، والمحادثة الصوتية/النصية.</li>
+  <li><b>واجهة برمجة تطبيقات منشورة وموثقة (Swagger API):</b> خادم سحابي يوفر خدمات الاستدلال والبيانات.</li>
+  <li><b>حزمة نماذج الذكاء الاصطناعي:</b> نموذج تصنيف الأمراض خفيف الحجم مجهز للعمل Offline ومحرك RAG مفهرس.</li>
+  <li><b>نموذج عتاد تجريبي (IoT Working Prototype):</b> وحدة ESP32 مع حساس رطوبة وصمام تحكم للعرض الحي.</li>
+  <li><b>تقرير التخرج الأكاديمي الشامل:</b> متضمنًا وثائق المتطلبات (SRS)، مخططات الـ UML، نتائج القياس، والمراجع.</li>
+  <li><b>مستودع الكود البرمجي (GitHub):</b> كود نظيف وموثق وفق أفضل ممارسات هندسة البرمجيات مع فيديو توضيحي.</li>
+</ul>
+
+<h2>10. منهجية التقييم والاختبار الأكاديمي (Evaluation Methodology)</h2>
+<table>
+  <tr><th style="width:26%">عنصر المنظومة</th><th>منهجية ومقاييس التقييم العلمي</th></tr>
+  <tr><td><b>نموذج الأمراض</b></td><td>قياس مصفوفة الالتباس (Confusion Matrix)، الدقة (Accuracy)، والـ F1-Score، مع تقييم خاص على صور حقلية التقطت في مصر لم تدخل في التدريب.</td></tr>
+  <tr><td><b>محرك الري الذكي</b></td><td>تجربة حقلية بمجموعتين (Control vs. Treatment): مقارنة استهلاك المياه ونمو النبات بين الري التقليدي وتوصيات AgriSense لحساب التوفير المئوي وMAE.</td></tr>
+  <tr><td><b>المساعد الذكي (RAG)</b></td><td>تقييم استرجاع المعلومات عبر أطر مثل Ragas لقياس دقة الاسترجاع والأمانة العلمية (Faithfulness)، بمراجعة مهندس زراعي متخصص.</td></tr>
+  <tr><td><b>التطبيق وتجربة المستخدم</b></td><td>اختبار سهولة الاستخدام المعياري (System Usability Scale - SUS) على عينة من 10–20 مزارعًا وطالبًا لتحقيق درجة فوق 70.</td></tr>
+  <tr><td><b>استقرار وكفاءة النظام</b></td><td>اختبارات الوحدة (Unit Testing via pytest)، واختبار زمن استجابة الـ Endpoints تحت الضغط ومعدل استهلاك البطارية.</td></tr>
+</table>
+<div class="page-footer">AgriSense AI — مقترح مشروع تخرج (MVP) | صفحة 5 من 6</div>
+
+<!-- ============ صفحة 6: المخاطر والأخلاقيات والأثر ============ -->
+<h2 class="pb">11. تحليل المخاطر وخطط المعالجة (Risk Management)</h2>
+<table>
+  <tr><th style="width:34%">الخطر المحتمل</th><th>مستوى الأثر</th><th>خطة التخفيف والمعالجة الهندسية</th></tr>
+  <tr><td><b>تباين صور الحقل عن مجموعات التدريب المعملية</b></td><td>مرتفع</td><td>دمج مجموعة بيانات PlantDoc واستخدام تقنيات Augmentation متقدمة، مع جمع صور حقلية ميدانية في مصر وتدريب النموذج عليها.</td></tr>
+  <tr><td><b>هلوسة نماذج اللغة الكبيرة (LLM Hallucination)</b></td><td>مرتفع</td><td>الاعتماد الحصري على بنية RAG المقيدة بالمصادر، وتوجيه النموذج لرفض الإجابة صراحة عند عدم وجود سند علمي معتمد.</td></tr>
+  <tr><td><b>ضعف وانقطاع الإنترنت في المناطق الريفية</b></td><td>متوسط</td><td>تضمين نموذج تصنيف مصغر يعمل Offline بتقنية TFLite داخل التطبيق، مع آلية مزامنة البيانات المخزنة مؤقتًا عند توفر الاتصال.</td></tr>
+  <tr><td><b>عدم دقة حساسات الرطوبة التجارية الرخيصة</b></td><td>متوسط</td><td>استخدام حساسات سعوية (Capacitive) مقاومة للتآكل مع برمجة كود معايرة فردي ومرشحات تنقية رقمية (Digital Filters) للقراءات.</td></tr>
+  <tr><td><b>ضيق الوقت المخصص للتنفيذ (16 أسبوعًا)</b></td><td>متوسط</td><td>الالتزام الصارم بحدود الـ MVP (الري + الأمراض + المساعد) وجعل ميزات IoT وNDVI إضافات اختيارية لا تعطل التسليم الأساسي.</td></tr>
+</table>
+
+<h2>12. المعايير الأخلاقية ومسؤولية الذكاء الاصطناعي (Ethics & Safety)</h2>
+<ul>
+  <li><b>الطبيعة الاسترشادية للتوصيات:</b> يوضح التطبيق بشكل بارز أن القرارات والتوصيات استرشادية مبنية على البيانات، ولا تلغي الفحص الميداني للمهندس الزراعي.</li>
+  <li><b>السلامة الكيميائية والبيئية:</b> يتضمن المساعد الذكي تنبيهات أمان مشددة عند ذكر أي مبيد، مع التأكيد على الجرعات القانونية وفترة الأمان قبل الحصاد (PHI).</li>
+  <li><b>حماية وخصوصية البيانات:</b> تشفير كلمات المرور والبيانات الشخصية للمزارعين، مع احترام ملكية البيانات وإتاحة خيار حذف الحساب بالكامل.</li>
+</ul>
+
+<h2>13. الأثر المتوقع للمشروع (Project Impact)</h2>
+<div class="grid">
+  <div class="card">
+    <h3>🌍 الأثر البيئي والمائي</h3>
+    <p>المساهمة المباشرة في ترشيد استهلاك مياه الري بنسبة تصل إلى 30%، وحماية خصوبة التربة من التملح، وتقليل التلوث الناتج عن الرش المفرط للمبيدات والأسمدة.</p>
+  </div>
+  <div class="card">
+    <h3>💰 الأثر الاقتصادي للمزارع</h3>
+    <p>تقليل تكاليف الطاقة المستهلكة في طلمبات الديزل والكهرباء، وتفادي خسائر المحاصيل الناتجة عن التفشي المتأخر للأمراض، وزيادة جودة وإنتاجية الفدان.</p>
+  </div>
+  <div class="card">
+    <h3>👨‍🌾 الأثر المجتمعي والتنموي</h3>
+    <p>تمكين صغار المزارعين وتوفير المعرفة والإرشاد الزراعي بلغتهم الأم بأسلوب ميسر ومجاني، بما يدعم استقرار المجتمعات الريفية والأمن الغذائي القومي.</p>
+  </div>
+  <div class="card">
+    <h3>🎓 الأثر والتميز الأكاديمي</h3>
+    <p>تقديم نموذج تخرج تطبيقي قوي يدمج علوم هندسة البرمجيات المتقدمة، والرؤية الحاسوبية، ونظم المحادثة التوليدية، وإنترنت الأشياء في حل تحدٍ وطني استراتيجي.</p>
+  </div>
+</div>
+
+<div class="box" style="margin-top:14px; text-align: center;">
+  <b>الخلاصة:</b> يمثل مشروع <b>AgriSense AI</b> فرصة متميزة لتقديم عمل تخرج ذي قيمة علمية وهندسية رفيعة، يخدم المجتمع ويواكب أحدث التطورات التقنية.<br>
+  نتطلع بكل تقدير إلى تلقي توجيهات وملاحظات سيادتكم القيمة للبدء في خطوات التنفيذ.
+</div>
+
+<div class="page-footer" style="margin-top: 20px;">AgriSense AI — مقترح مشروع تخرج (MVP) | قسم البرمجة — أكتوبر 2026</div>
+</body>
+</html>
